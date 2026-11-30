@@ -1,28 +1,39 @@
+
 name: Build Volume Hotkey Edition
+
 on: [workflow_dispatch]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     container: devkitpro/devkitarm:latest
+
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Install dependencies
+
+      - name: Check dependencies
         run: |
-          dkp-pacman -Syu --noconfirm
-          dkp-pacman -S --needed --noconfirm 3ds-dev
-          python3 -m pip install --break-system-packages git+https://github.com/TuxSH/firmtool.git
+          echo "DEVKITPRO=$DEVKITPRO"
+          echo "DEVKITARM=$DEVKITARM"
+          command -v arm-none-eabi-gcc
           command -v makerom
+          if ! command -v firmtool; then
+            python3 -m pip install --break-system-packages git+https://github.com/TuxSH/firmtool.git
+          fi
           command -v firmtool
+
       - name: Build
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git tag -f v13.5.0 HEAD
           make -j2
           test -s boot.firm
+
       - uses: actions/upload-artifact@v4
         with:
           name: Luma13.5-volume-hotkeys-UNTESTED
           path: boot.firm
           if-no-files-found: error
+

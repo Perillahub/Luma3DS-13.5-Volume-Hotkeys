@@ -1,4 +1,73 @@
+
+# Luma3DS 13.5 – Volume Hotkey Edition
+
+An unofficial modification of Luma3DS v13.5 designed for Nintendo 3DS consoles with broken, damaged or non-functional physical volume sliders.
+
+This modification enables direct volume control using button combinations without opening the Rosalina menu.
+
+## Volume hotkeys
+
+| Button combination | Function |
+|---|---|
+| SELECT + D-Pad Up | Increase volume by 5% |
+| SELECT + D-Pad Down | Decrease volume by 5% |
+| SELECT + D-Pad Left | Mute / Unmute |
+
+## Features
+
+- System-wide software volume control in native 3DS mode.
+- No functional physical volume slider required.
+- No additional CIA application required.
+- No need to open Rosalina to adjust volume.
+- Uses the existing Luma3DS volume override functionality.
+
+## Hardware testing results
+
+Successfully compiled using GitHub Actions and tested on a New Nintendo 3DS XL (RED-001) with a defective physical volume slider.
+
+| Environment | Result |
+|---|---|
+| HOME Menu | Working |
+| Native Nintendo 3DS games | Working |
+| Emulators running in 3DS mode | Working |
+| Native Nintendo DS games (TWL_FIRM) | Not working |
+| Native GBA mode (AGB_FIRM) | Not tested |
+| Other Nintendo 3DS models | Not tested |
+
+## Installation
+
+1. Download boot.firm from the Releases section.
+2. Back up your original boot.firm.
+3. Replace boot.firm at the root of your SD card.
+4. Reboot your console.
+5. Use the volume hotkeys.
+
+Keeping the official Luma3DS firmware in CTRNAND is recommended.
+
+## Known limitations
+
+- Volume hotkeys do not work in native Nintendo DS mode.
+- Native GBA mode compatibility has not been tested.
+- Hotkey combinations may interfere with normal game inputs.
+- Long-term stability and compatibility with other console models have not yet been verified.
+
+## Credits
+
+- LumaTeam — Original Luma3DS firmware.
+- OpenAI ChatGPT — Source code modification and compilation workflow assistance.
+- Project maintainer — Hardware testing, debugging and validation.
+
+Original project: https://github.com/LumaTeam/Luma3DS
+
+Related feature request: https://github.com/LumaTeam/Luma3DS/issues/2091
+
+This modification retains the original Luma3DS license.
+
+---
 # Luma3DS
+# Original Luma3DS documentation
+
+
 
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/LumaTeam/Luma3DS/total)
 ![License](https://img.shields.io/badge/License-GPLv3-blue.svg)

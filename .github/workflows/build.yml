@@ -22,24 +22,38 @@ jobs:
           echo "/opt/devkitpro/devkitARM/bin" >> "$GITHUB_PATH"
           echo "/opt/devkitpro/tools/bin" >> "$GITHUB_PATH"
           echo "/usr/local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Check dependencies
+      - name: Install makerom
         run: |
-          echo "PATH=$PATH"
-          echo "Checking ARM compiler"
-          arm-none-eabi-gcc --version
-          echo "Checking makerom"
+          if ! command -v makerom; then
+            git clone --recursive https://github.com/3DSGuy/Project_CTR.git /tmp/Project_CTR
+            make -C /tmp/Project_CTR/makerom -j2
+            MAKEROM=$(find /tmp/Project_CTR -type f -name makerom -executable | head -n 1)
+            test -n "$MAKEROM"
+            install -m 755 "$MAKEROM" /usr/local/bin/makerom
+          fi
           command -v makerom
-          echo "Checking firmtool"
+
+      - name: Install firmtool
+        run: |
           if ! command -v firmtool; then
             python3 -m pip install --break-system-packages git+https://github.com/TuxSH/firmtool.git
           fi
           command -v firmtool
 
+      - name: Check dependencies
+        run: |
+          arm-none-eabi-gcc --version
+          command -v makerom
+          command -v firmtool
+          ls -la "$DEVKITPRO/libctru"
+          test -f "$DEVKITPRO/libctru/lib/libctru.a"
+
       - name: Build
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git tag -f v13.5.0 HEAD
+          git tag -f v13.5 HEAD
           make -j2
           test -s boot.firm
 
